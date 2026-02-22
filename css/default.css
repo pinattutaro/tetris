@@ -1,0 +1,158 @@
+body {
+	width: 100vw;
+	height: 100vh;
+	background-color: #111;
+}
+
+#field {
+	width: 480px;
+	height: 920px;
+	/*border: solid 2px #000;*/
+	position: fixed;
+	top: 0px;
+	left: 0px;
+}
+
+#field div:not(.float_clear) {
+	width: 40px;
+	height: 40px;
+	box-sizing: border-box;
+	float: left;	
+}
+
+.wall {
+	background-color: #555;
+	border: outset 5px #222;
+	line-height: 40px;
+	color: #222;
+	text-align: center;
+	font-size: 30px;	
+	user-select: none;
+}
+
+.empty {
+	background-color: #000;
+	border:solid 5px #000;
+}
+
+.red {
+	background-color: #f00;
+	border: outset 5px #c00;	
+}
+
+.yellow {
+	background-color: #ff0;
+	border: outset 5px #cc0;		
+}
+
+.orange {
+	background-color: #ffa500;
+	border: outset 5px #cc7200; 
+}
+
+.magenta {
+	background-color: #f0f;
+	border: outset 5px #c0c;	
+}
+
+.lime {
+	background-color: #0f0;
+	border: outset 5px #0c0;	
+}
+
+.cyan {
+	background-color: #0ff;
+	border: outset 5px #0cc;	
+}
+
+.blue {
+	background-color: #00f;
+	border: outset 5px #00c;	
+}
+
+#manipulation {
+	opacity: 0;
+	width: 0px;
+	height: 0px;
+	position: fixed;
+	top: 40px;
+	left: 240px;
+}
+
+/*#manipulation.s,.s_mirror {
+	width: 0px;
+	height: 0px;
+	position: fixed;
+	top: 40px;
+	left: 220px;
+	background: linear-gradient(90deg,#000,#fff);
+}*/
+
+#manipulation div:not(.float_clear) {
+	width: 40px;
+	height: 40px;
+	position: absolute;
+	box-sizing: border-box;
+}
+
+#next {
+	width: 240px;
+	height: 240px;
+	background-color: #111;
+	position: fixed;
+	top: 0px;
+	left: 480px;
+}
+
+#next div:not(.float_clear,.next_manipulation) {
+	width: 40px;
+	height: 40px;
+	box-sizing: border-box;
+	float: left;	
+}
+
+#next_manipulation {
+	opacity: 0;
+	width: 0px;
+	height: 0px;
+	position: fixed;
+	top: 120px;
+	left: 600px;
+}
+
+#next_manipulation div {
+	width: 40px;
+	height: 40px;
+	box-sizing: border-box;
+	position: absolute;	
+}
+
+#others {
+	width: 280px;
+	height: 680px;
+	position: fixed;
+	top: 240px;
+	left: 480px;
+	background-color: #111;
+}
+
+#others div:not(.float_clear) {
+	width: 40px;
+	height: 40px;
+	box-sizing: border-box;
+	/*position: absolute;*/	
+	float: left;	
+
+	color: #fff;
+	text-align: center;
+	font-size: 30px;	
+	user-select: none;
+	line-height: 40px;
+}
+
+.float_clear {
+	clear: both;
+	width: 0px;
+	height: 0px;
+}
+

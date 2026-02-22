@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">	
+	<title></title>
+	<script type="text/javascript">
+		var field = [];
+		var game_state = "play";
+		var consective = 0;
+		var score = 0;
+		var mani4;
+		var next_random = Math.floor(Math.random() *7);
+		var random;
+		var x;
+		var y;
+		var state = "";
+		var color = ["yellow","lime","red","orange","blue","magenta","cyan"];
+		var x1 = ["-40px","0px","-40px","-80px","-40px","-40px","-80px"];
+		var y1 = ["-40px","-40px","-40px","0px","0px","0px","-40px"];
+
+		var x2 = ["0px","40px","0px","-40px","0px","0px","-40px"];
+		var y2 = ["-40px","-40px","-40px","0px","0px","0px","-40px"];
+
+		var x3 = ["-40px","-40px","0px","0px","40px","40px","0px"];
+		var y3 = ["0px","0px","0px","0px","0px","0px","-40px"];
+
+		var x4 = ["0px","0px","40px","0px","-40px","0px","40px"];
+		var y4 = ["0px","0px","0px","-40px","-40px","-40px","-40px"];
+
+		function right() {
+			if (game_state == "play") {
+				manipulate.style.left = manipulate.getBoundingClientRect().left - 40 + "px";
+			}
+
+			for (var i = 1; i < 5; i++) {
+				x = document.getElementById('manipulation_' + String(i)).getBoundingClientRect().left/40;
+				y = document.getElementById('manipulation_' + String(i)).getBoundingClientRect().top/40;
+
+				if (field[x + (y * 12)] != "e") {
+					left();
+				}
+			}
+		}
+
+		function left() {
+			if (game_state == "play") {
+				manipulate.style.left = manipulate.getBoundingClientRect().left + 40 + "px";
+			}
+		
+			for (var i = 1; i < 5; i++) {
+				x = document.getElementById('manipulation_' + String(i)).getBoundingClientRect().left/40;
+				y = document.getElementById('manipulation_' + String(i)).getBoundingClientRect().top/40;
+
+				if (field[x + (y * 12)] != "e") {
+					right();
+				}
+			}
+		}
+
+		function down() {
+			if (game_state == "play") {
+				manipulate.style.top = manipulate.getBoundingClientRect().top + 40 + "px";			
+			}
+
+			for (var i = 1; i < 5; i++) {
+				x = document.getElementById('manipulation_' + String(i)).getBoundingClientRect().left/40;
+				y = document.getElementById('manipulation_' + String(i)).getBoundingClientRect().top/40;
+
+				if (field[x + (y * 12)] != "e") {
+					manipulate.style.top = manipulate.getBoundingClientRect().top - 40 + "px";
+					state = "hit";
+
+					if (y == 0) {
+						game_state = "over";
+						console.log(game_state);
+					}
+				}
+			}
+		}
+
+		function rotate() {
+			var top_x = document.getElementById('manipulation_1').getBoundingClientRect().left;
+			var top_y = document.getElementById('manipulation_1').getBoundingClientRect().top;
+
+			var bottom_x = document.getElementById('manipulation_2').getBoundingClientRect().left;
+			var bottom_y = document.getElementById('manipulation_2').getBoundingClientRect().top;
+
+			let radian = Math.atan2( bottom_y - top_y, bottom_x - top_x );
+			let degree = radian * (180 / Math.PI);
+			let new_degree = degree + 90;
+
+			if (game_state == "play") {
+				manipulate.style.transform = "rotateZ(" + new_degree + "deg)";
+			}
+
+			for (var i = 1; i < 5; i++) {
+				x = document.getElementById('manipulation_' + String(i)).getBoundingClientRect().left/40;
+				y = document.getElementById('manipulation_' + String(i)).getBoundingClientRect().top/40;
+
+				if (field[x + (y * 12)] != "e") {	
+					//alert("if_b");	
+					/*x_parent = document.getElementById('manipulation').getBoundingClientRect().left;
+					//alert(x_parent);
+
+					if (field[x + (y * 12)] == "sw") {
+						//alert("if");
+						if (x_parent <= 240) {
+							manipulate.style.left = manipulate.getBoundingClientRect().left + 80 + "px";
+							right();
+						} else if(x_parent > 240) {
+							manipulate.style.left = manipulate.getBoundingClientRect().left - 80 + "px";
+							left();
+						}
+					} else if (field[x + (y * 12)] == "bw") {
+						manipulate.style.top = manipulate.getBoundingClientRect().top - 40 + "px";
+						down();
+					}*/
+
+				manipulate.style.transform = "rotateZ(" + degree + "deg)";
+				}
+			}			
+		}
+
+		document.onkeydown = function(e) {
+			var keyCode = false;
+
+			if (e) event = e;
+
+			if (event) {
+				if (event.keyCode) {
+					keyCode = event.keyCode;
+				} else if (event.which) {
+					keyCode = event.which;
+				}
+			}
+
+			if (keyCode == "39") {
+				left();
+			} else if (keyCode == "37") {
+				right();
+			} else if (keyCode == "40") {
+				down();			
+			} else if (keyCode == "38") {
+				rotate();
+			} else if (keyCode == "32") {
+				if (game_state == "play") {
+					game_state = "pause";
+				} else if (game_state == "pause") {
+					game_state = "play";
+				}
+			} else if (keyCode == "82") {
+				window.location = "http://localhost/home/tetris_file/tetris/tetris.html";
+			}
+
+			//alert(keyCode);
+		};
+	</script>
+<link rel="stylesheet"  href="css/default.css"type="text/css">	
+</head>
+<body>
+	<div id="field">
+
+	</div>
+
+	<div id="next">
+		<div id="next_manipulation">
+			<div id="next_manipulation_1"></div>
+			<div id="next_manipulation_2"></div>
+			<div id="next_manipulation_3"></div>
+			<div id="next_manipulation_4"></div>		
+		</div>		
+	</div>
+
+	<div id="others">
+		
+	</div>
+
+	<div id="manipulation">
+		<div id="manipulation_1"></div>
+		<div id="manipulation_2"></div>
+		<div id="manipulation_3"></div>
+		<div id="manipulation_4"></div>		
+	</div>
+
+	<div id="show" style="width: 300px; height: 300px; font-size: 50px; text-align: center; position: fixed;right: 400px;
+	top: calc(50vh - 150px); color: #fff; opacity: 0; user-select: none;">
+		GAME OVER<br>
+		<span style="font-size: 20px;">press R to play again</span>
+	</div>
+
+	<!--<div id="manipulation" class="square">
+		<div id="manipulation_1" class="yellow" style="top: -40px; left: -40px;"></div>
+		<div id="manipulation_2" class="yellow" style="top: -40px; left: 0px;"></div>
+		<div id="manipulation_3" class="yellow" style="top: 0px; left: -40px;"></div>
+		<div id="manipulation_4" class="yellow" style="top: 0px; left: 0px;"></div>
+	</div>-->
+
+	<!--<div id="manipulation" class="s">
+		<div id="manipulation_1" class="lime" style="top: -40px; left: 0px;"></div>
+		<div id="manipulation_2" class="lime" style="top: -40px; left: 40px;"></div>
+		<div id="manipulation_3" class="lime" style="top: 0px; left: -40px;"></div>
+		<div id="manipulation_4" class="lime" style="top: 0px; left: 0px;"></div>		
+	</div>-->
+
+	<!--<div id="manipulation" class="s_mirror">
+		<div id="manipulation_1" class="red" style="top: -40px; left: -40px;"></div>
+		<div id="manipulation_2" class="red" style="top: -40px; left: 0px;"></div>
+		<div id="manipulation_3" class="red" style="top: 0px; left: 0px;"></div>
+		<div id="manipulation_4" class="red" style="top: 0px; left: 40px;"></div>				
+	</div>-->
+
+	<!--<div id="manipulation" class="l">
+		<div id="manipulation_1" class="orange" style="top: 0px; left: -80px;"></div>
+		<div id="manipulation_2" class="orange" style="top: 0px; left: -40px;"></div>
+		<div id="manipulation_3" class="orange" style="top: 0px; left: 0px;"></div>
+		<div id="manipulation_4" class="orange" style="top: -40px; left: 0px;"></div>				
+	</div>-->
+
+	<!--<div id="manipulation" class="l_mirror">
+		<div id="manipulation_1" class="blue" style="top: 0px; left: -40px;"></div>
+		<div id="manipulation_2" class="blue" style="top: 0px; left: 0px;"></div>
+		<div id="manipulation_3" class="blue" style="top: 0px; left: 40px;"></div>
+		<div id="manipulation_4" class="blue" style="top: -40px; left: -40px;"></div>						
+	</div>-->
+
+	<!--<div id="manipulation" class="t">
+		<div id="manipulation_1" class="magenta" style="top: 0px; left: -40px;"></div>
+		<div id="manipulation_2" class="magenta" style="top: 0px; left: 0px;"></div>
+		<div id="manipulation_3" class="magenta" style="top: 0px; left: 40px;"></div>
+		<div id="manipulation_4" class="magenta" style="top: -40px; left: 0px;"></div>		
+	</div>-->
+
+	<!--<div id="manipulation" class="stick">
+		<div id="manipulation_1" class="cyan" style="top: -40px; left: -80px;"></div>
+		<div id="manipulation_2" class="cyan" style="top: -40px; left: -40px;"></div>
+		<div id="manipulation_3" class="cyan" style="top: -40px; left: 0px;"></div>
+		<div id="manipulation_4" class="cyan" style="top: -40px; left: 40px;"></div>
+	</div>-->
+</body>
+<script type="text/javascript">	
+	var manipulate = document.getElementById('manipulation');
+
+	var div = "";
+	var float = "";
+
+	/*for (var i = 0; i < 276; i++) {
+		div = document.createElement("div");
+		div.id = i;
+		if ((i+1)%12 == 0) {
+			field.push("w");
+			div.className = "wall";
+			//div.left = "0px;";
+
+			float = document.createElement("div");
+			float.className = "float_clear";
+
+			document.getElementById('field').appendChild(div);
+			document.getElementById('field').appendChild(float);									
+		}else if ((i+1)%12 == 1 || (i+1) > 264) {
+			field.push("w");
+			div.className = "wall";
+			document.getElementById('field').appendChild(div);			
+		} else {
+			field.push("e");
+			div.className = "empty";
+			document.getElementById('field').appendChild(div);
+		}
+
+
+	}*/
+
+	var count = 0;
+	var for_agent = function() {
+		div = document.createElement("div");
+		div.id = count;
+
+		if ((count+1)%12 == 0) {
+			field.push("sw");//side_wall
+			div.className = "wall";
+			//div.left = "0px;";
+
+			float = document.createElement("div");
+			float.className = "float_clear";
+
+			document.getElementById('field').appendChild(div);
+			document.getElementById('field').appendChild(float);									
+		}else if ((count+1)%12 == 1) {
+			field.push("sw");
+			div.className = "wall";
+			document.getElementById('field').appendChild(div);			
+		}else if ((count+1) > 264) {
+			field.push("bw");//bottom_wall
+			div.className = "wall";
+			document.getElementById('field').appendChild(div);
+		} else {
+			field.push("e");
+			div.className = "empty";
+			document.getElementById('field').appendChild(div);
+		}	
+		//alert(field[count]);	
+
+		count++;
+	}
+
+	var interval = setInterval(function() {for_agent();
+		if (count > 275) {
+			clearInterval(interval);
+			count = 0;
+			next();
+			//alert("if");
+			//start();
+		}
+	},10);
+
+	function next() {
+		var for_agent = function() {
+			div = document.createElement('div');
+			if (count < 6 || count >= 29) {
+				div.className = "wall";
+
+				if (count == 1) {
+					div.innerHTML = "N";
+				} else if (count == 2) {
+					div.innerHTML = "E";
+				} else if (count == 3) {
+					div.innerHTML = "X";
+				} else if (count == 4) {
+					div.innerHTML = "T";
+				}
+			} else if ((count+1)%6 == 0 || (count+1)%6 == 1) {
+				div.className = "wall";
+			} else {
+				div.className = "empty";
+			}
+
+			document.getElementById('next').appendChild(div);
+
+			if ((count+1)%6 == 0) {
+				float = document.createElement('div');
+				float.className = "float_clear";
+				document.getElementById('next').appendChild(float);
+			}
+
+			count++;
+		}
+
+		interval = setInterval(function() {for_agent();
+			if (count > 35) {
+				clearInterval(interval);
+				count = 0;
+				others();
+			}
+		},10)
+	}
+
+	function others() {
+		var for_agent = function() {
+			div = document.createElement('div');
+
+			if (count <= 7 || count >= 112 || (count+1)%7 == 0 || (count+1)%7 == 1) {
+				div.className = "wall";
+			} else {
+				div.className = "empty";
+
+				if (count == 8) {
+					div.innerHTML = "S";
+				} else if (count == 9) {
+					div.innerHTML = "C";
+				} else if (count == 10) {
+					div.innerHTML = "O";
+				} else if (count == 11) {
+					div.innerHTML = "R";
+				} else if (count == 12) {
+					div.innerHTML = "E";
+				}
+
+				if (count == 15) {
+					div.innerHTML = "0";
+					div.id = "score_0";
+				} else if (count == 16) {
+					div.innerHTML = "0";
+					div.id = "score_1";
+				} else if (count == 17) {
+					div.innerHTML = "0";
+					div.id = "score_2";
+				} else if (count == 18) {
+					div.innerHTML = "0";
+					div.id = "score_3";
+				} else if (count == 19) {
+					div.innerHTML = "0";
+					div.id = "score_4";
+				}
+			}
+
+			document.getElementById('others').appendChild(div);
+
+			if ((count+1)%7 == 0) {
+				float = document.createElement('div');
+				float.className = "float_clear";
+				document.getElementById('others').appendChild(float);
+			}
+
+			count++;
+		}
+
+		interval = setInterval(function() {for_agent();
+			if (count > 118) {
+				clearInterval(interval);
+				if (game_state == "play") {
+					start();	
+				}
+				
+			}
+		},10)
+	}
+
+	function add_score() {
+		if (consective >= 4) {
+			consective = 4;
+			score = score * 2;
+		}
+
+		score = score + (10**consective);
+		console.log(score);
+		consective = 0;
+
+		//i dont have the idea that is more than this.
+		//please tell me it.
+
+		if (String(score).length == 1) {
+			document.getElementById('score_0').innerHTML = "0";
+			document.getElementById('score_1').innerHTML = "0";
+			document.getElementById('score_2').innerHTML = "0";
+			document.getElementById('score_3').innerHTML = "0";
+			document.getElementById('score_4').innerHTML = String(score).charAt(0);
+		} else if (String(score).length == 2) {
+			document.getElementById('score_0').innerHTML = "0";
+			document.getElementById('score_1').innerHTML = "0";
+			document.getElementById('score_2').innerHTML = "0";
+			document.getElementById('score_3').innerHTML = String(score).charAt(0);
+			document.getElementById('score_4').innerHTML = String(score).charAt(1);
+		} else if (String(score).length == 3) {
+			document.getElementById('score_0').innerHTML = "0";
+			document.getElementById('score_1').innerHTML = "0";
+			document.getElementById('score_2').innerHTML = String(score).charAt(0);
+			document.getElementById('score_3').innerHTML = String(score).charAt(1);
+			document.getElementById('score_4').innerHTML = String(score).charAt(2);
+		} else if (String(score).length == 4) {
+			document.getElementById('score_0').innerHTML = "0";
+			document.getElementById('score_1').innerHTML = String(score).charAt(0);
+			document.getElementById('score_2').innerHTML = String(score).charAt(1);
+			document.getElementById('score_3').innerHTML = String(score).charAt(2);
+			document.getElementById('score_4').innerHTML = String(score).charAt(3);
+		} else if (String(score).length == 5) {
+			document.getElementById('score_0').innerHTML = String(score).charAt(0);
+			document.getElementById('score_1').innerHTML = String(score).charAt(1);
+			document.getElementById('score_2').innerHTML = String(score).charAt(2);
+			document.getElementById('score_3').innerHTML = String(score).charAt(3);
+			document.getElementById('score_4').innerHTML = String(score).charAt(4);			
+		}
+	}
+
+	function remove() {
+		//score = 10000;
+		for (var i = 0; i < 22; i++) {
+			var start_point = (i + 1) * 12;
+			var end_point = start_point + 12;
+			var check = [];
+
+			for (var j = start_point; j < end_point; j++) {
+				check.push(field[j]);
+			}
+
+			if (check.indexOf("e") == -1 && check.indexOf("bw") == -1) {
+				consective++;
+				field.splice(start_point,12);
+				field.unshift("sw","e","e","e","e","e","e","e","e","e","e","sw");
+				replace();
+			}
+		}
+	}
+
+	function replace() {
+		if (game_state == "play") {
+			for (var i = 0; i < 276; i++) {
+				if (field[i] == "sw" || field[i] == "bw") {
+					document.getElementById(String(i)).className = "wall";
+				} else if (field[i] == "e") {
+					document.getElementById(String(i)).className = "empty";
+				} else {
+					document.getElementById(String(i)).className = field[i];
+				}
+				remove();
+			}					
+		}
+	}
+
+	function dicision() {
+		//alert(document.getElementById('manipulation_1').getBoundingClientRect().top);
+		for (var i = 1; i < 5; i++) {
+			x = document.getElementById('manipulation_' + String(i)).getBoundingClientRect().left/40;
+			y = document.getElementById('manipulation_' + String(i)).getBoundingClientRect().top/40;
+
+			if (y <= 0 ) {
+				game_state = "over";
+			} else {
+				field.splice(x + (y * 12),1,color[random]);	
+			}	
+		}
+
+		replace();
+		if (game_state == "play") {
+			start();
+			add_score();
+		} else if (game_state == "over") {
+			document.getElementById('show').style.opacity = "1";
+		}
+	}
+
+	function start() {
+
+		//consective = 0;
+
+		/*var test = "";
+		for (var i = 0; i < 276; i++) {
+			test = test + field[i];
+		}
+		alert(test);*/
+		if (game_state == "play") {
+			random = next_random;
+			next_random = Math.floor(Math.random() * 7);				
+		}
+
+		document.getElementById('manipulation').style.opacity = "1";
+		document.getElementById('manipulation').style.top = "40px";
+		document.getElementById('manipulation').style.left = "240px";
+		document.getElementById('manipulation').style.transform = "rotateZ(0deg)";
+
+		document.getElementById('next_manipulation').style.opacity = "1";
+		document.getElementById('next_manipulation').style.transform = "rotateZ(0deg)";
+
+
+
+		var mani4 = document.getElementById('next_manipulation_1');
+			mani4.style.left = x1[next_random];
+			mani4.style.top = y1[next_random];
+			mani4.className = color[next_random];
+
+		var mani4 = document.getElementById('next_manipulation_2');
+			mani4.style.left = x2[next_random];
+			mani4.style.top = y2[next_random];
+			mani4.className = color[next_random];
+
+		var mani4 = document.getElementById('next_manipulation_3');
+			mani4.style.left = x3[next_random];
+			mani4.style.top = y3[next_random];
+			mani4.className = color[next_random];
+
+		var mani4 = document.getElementById('next_manipulation_4');
+			mani4.style.left = x4[next_random];
+			mani4.style.top = y4[next_random];
+			mani4.className = color[next_random];
+
+			//now
+
+		var mani4 = document.getElementById('manipulation_1');
+			mani4.style.left = x1[random];
+			mani4.style.top = y1[random];
+			mani4.className = color[random];
+
+		var mani4 = document.getElementById('manipulation_2');
+			mani4.style.left = x2[random];
+			mani4.style.top = y2[random];
+			mani4.className = color[random];
+
+		var mani4 = document.getElementById('manipulation_3');
+			mani4.style.left = x3[random];
+			mani4.style.top = y3[random];
+			mani4.className = color[random];
+
+		var mani4 = document.getElementById('manipulation_4');
+			mani4.style.left = x4[random];
+			mani4.style.top = y4[random];
+			mani4.className = color[random];
+
+		var fall = setInterval(function() {down();
+			if (state == "hit" || game_state == "over") {
+				clearInterval(fall);
+				dicision();
+
+				state = "";
+				//start();
+			}
+		},500);					
+	}
+
+	//alert(field.indexOf("p") + 1);
+</script>
+</html>
